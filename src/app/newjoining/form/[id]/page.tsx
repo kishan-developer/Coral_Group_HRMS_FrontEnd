@@ -8,7 +8,7 @@ export default function NewEmployeeJoiningForm() {
   const router = useRouter();
   const params = useParams();
   const formId = params.id;
-  const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5002/api/v1';
+  const API_BASE = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3333/api/v1').replace(/\/+$/, '');
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -67,7 +67,7 @@ export default function NewEmployeeJoiningForm() {
     setError('');
 
     try {
-      const response = await fetch(`${BACKEND_URL}/api/v1/newjoining/submit`, {
+      const response = await fetch(`${API_BASE}/newjoining/submit`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

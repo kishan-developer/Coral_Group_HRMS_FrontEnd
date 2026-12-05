@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import "./globals.css";
-import ReduxProvider from "@/components/providers/ReduxProvider";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 
 const poppins = Poppins({
@@ -29,9 +28,7 @@ export default function RootLayout({
       className={`${poppins.variable} font-sans h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans bg-background text-foreground" suppressHydrationWarning>
-        <ReduxProvider>
-          <ThemeProvider>{children}</ThemeProvider>
-        </ReduxProvider>
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );

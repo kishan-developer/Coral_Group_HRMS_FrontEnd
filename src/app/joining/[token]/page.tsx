@@ -6,7 +6,7 @@ import { Loader2 } from 'lucide-react';
 
 function JoiningFormContent({ token }: { token: string }) {
   const router = useRouter();
-  const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || '';
+  const API_BASE = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3333/api/v1').replace(/\/+$/, '');
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -24,7 +24,7 @@ function JoiningFormContent({ token }: { token: string }) {
 
   const validateToken = async (token: string) => {
     try {
-      const response = await fetch(`${BACKEND_URL}/api/v1/public/joining/${token}`);
+      const response = await fetch(`${API_BASE}/public/joining/${token}`);
       const data = await response.json();
 
       if (!response.ok) {
@@ -46,7 +46,7 @@ function JoiningFormContent({ token }: { token: string }) {
     setError('');
 
     try {
-      const response = await fetch(`${BACKEND_URL}/api/v1/public/joining/${token}`, {
+      const response = await fetch(`${API_BASE}/public/joining/${token}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
